@@ -8,7 +8,8 @@ public static class ProrationCalculator
     public static decimal Compute(
         Plan oldPlan,
         Plan newPlan,
-        BillingCycle cycle,
+        BillingCycle oldCycle,
+        BillingCycle newCycle,
         DateTime periodStart,
         DateTime periodEnd,
         DateTime changeDate)
@@ -19,8 +20,8 @@ public static class ProrationCalculator
         var remainderDays = (periodEnd - changeDate).TotalDays;
         if (remainderDays <= 0) return 0m;
 
-        var oldPrice = cycle == BillingCycle.Monthly ? oldPlan.MonthlyPrice : oldPlan.AnnualPrice;
-        var newPrice = cycle == BillingCycle.Monthly ? newPlan.MonthlyPrice : newPlan.AnnualPrice;
+        var oldPrice = oldCycle == BillingCycle.Monthly ? oldPlan.MonthlyPrice : oldPlan.AnnualPrice;
+        var newPrice = newCycle == BillingCycle.Monthly ? newPlan.MonthlyPrice : newPlan.AnnualPrice;
 
         var oldDaily = oldPrice / (decimal)totalDays;
         var newDaily = newPrice / (decimal)totalDays;
@@ -31,4 +32,13 @@ public static class ProrationCalculator
         var net = charge - credit;
         return Math.Round(net, 2, MidpointRounding.AwayFromZero);
     }
+
+    public static decimal Compute(
+        Plan oldPlan,
+        Plan newPlan,
+        BillingCycle cycle,
+        DateTime periodStart,
+        DateTime periodEnd,
+        DateTime changeDate)
+        => Compute(oldPlan, newPlan, cycle, cycle, periodStart, periodEnd, changeDate);
 }

@@ -23,3 +23,8 @@ public interface IPlanRepository : IRepository<Plan>
 public interface ITenantRepository : IRepository<Tenant>
 {
 }
+
+public interface IInvoiceRepository : IRepository<Invoice>
+{
+    Task<IReadOnlyList<Invoice>> GetBySubscriptionAsync(Guid subscriptionId, CancellationToken ct = default);
+}
