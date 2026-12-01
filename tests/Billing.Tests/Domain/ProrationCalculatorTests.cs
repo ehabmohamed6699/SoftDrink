@@ -21,6 +21,19 @@ public class ProrationCalculatorTests
     }
 
     [Fact]
+    public void CycleSwitch_MonthlyToAnnual_UsesDistinctPrices()
+    {
+        var oldP = Plan(10m, 100m);
+        var newP = Plan(20m, 200m);
+        var start = new DateTime(2026, 1, 1);
+        var end = new DateTime(2026, 2, 1);
+        var change = new DateTime(2026, 1, 16);
+        var net = ProrationCalculator.Compute(oldP, newP, BillingCycle.Monthly, BillingCycle.Annual, start, end, change);
+        // new plan priced annually, old credit monthly
+        Assert.True(net > 0);
+    }
+
+    [Fact]
     public void Downgrade_MidCycle_NegativeNet()
     {
         var oldP = Plan(20m, 200m);

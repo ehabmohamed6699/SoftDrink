@@ -52,7 +52,7 @@ public class ChangePlanHandler : IChangePlanHandler
         var cycle = command.NewBillingCycle ?? subscription.BillingCycle;
 
         var amount = ProrationCalculator.Compute(
-            oldPlan, newPlan, subscription.BillingCycle,
+            oldPlan, newPlan, subscription.BillingCycle, cycle,
             subscription.CurrentPeriodStart, subscription.CurrentPeriodEnd, DateTime.UtcNow);
 
         subscription.PlanId = newPlan.Id;
