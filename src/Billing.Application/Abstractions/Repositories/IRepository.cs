@@ -24,6 +24,11 @@ public interface ITenantRepository : IRepository<Tenant>
 {
 }
 
+public interface IPaymentEventRepository : IRepository<PaymentEvent>
+{
+    Task<PaymentEvent?> GetByProviderEventIdAsync(string providerEventId, CancellationToken ct = default);
+}
+
 public interface IInvoiceRepository : IRepository<Invoice>
 {
     Task<IReadOnlyList<Invoice>> GetBySubscriptionAsync(Guid subscriptionId, CancellationToken ct = default);
